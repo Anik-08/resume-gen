@@ -1,0 +1,316 @@
+{
+  "$defs": {
+    "ResumeCertification": {
+      "properties": {
+        "name": {
+          "maxLength": 140,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "issuer": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Issuer",
+          "type": "string"
+        },
+        "date": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ResumeCertification",
+      "type": "object"
+    },
+    "ResumeContact": {
+      "properties": {
+        "fullName": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Fullname",
+          "type": "string"
+        },
+        "headline": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Headline",
+          "type": "string"
+        },
+        "email": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Email",
+          "type": "string"
+        },
+        "phone": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Phone",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Location",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/ResumeLink"
+          },
+          "title": "Links",
+          "type": "array"
+        }
+      },
+      "title": "ResumeContact",
+      "type": "object"
+    },
+    "ResumeEducation": {
+      "properties": {
+        "school": {
+          "maxLength": 140,
+          "minLength": 1,
+          "title": "School",
+          "type": "string"
+        },
+        "degree": {
+          "default": "",
+          "maxLength": 140,
+          "title": "Degree",
+          "type": "string"
+        },
+        "field": {
+          "default": "",
+          "maxLength": 140,
+          "title": "Field",
+          "type": "string"
+        },
+        "startDate": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Startdate",
+          "type": "string"
+        },
+        "endDate": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Enddate",
+          "type": "string"
+        },
+        "grade": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Grade",
+          "type": "string"
+        }
+      },
+      "required": [
+        "school"
+      ],
+      "title": "ResumeEducation",
+      "type": "object"
+    },
+    "ResumeExperience": {
+      "properties": {
+        "company": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Company",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Location",
+          "type": "string"
+        },
+        "startDate": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Startdate",
+          "type": "string"
+        },
+        "endDate": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Enddate",
+          "type": "string"
+        },
+        "isCurrent": {
+          "default": false,
+          "title": "Iscurrent",
+          "type": "boolean"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "company",
+        "title"
+      ],
+      "title": "ResumeExperience",
+      "type": "object"
+    },
+    "ResumeLink": {
+      "properties": {
+        "label": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "title": "ResumeLink",
+      "type": "object"
+    },
+    "ResumeProject": {
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "link": {
+          "default": "",
+          "title": "Link",
+          "type": "string"
+        },
+        "tech": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tech",
+          "type": "array"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ResumeProject",
+      "type": "object"
+    },
+    "ResumeSkills": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/ResumeSkillsGroup"
+          },
+          "title": "Groups",
+          "type": "array"
+        }
+      },
+      "title": "ResumeSkills",
+      "type": "object"
+    },
+    "ResumeSkillsGroup": {
+      "properties": {
+        "name": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ResumeSkillsGroup",
+      "type": "object"
+    }
+  },
+  "description": "Canonical editable resume JSON for templates.\n\nThe current frontend uses `profile` as the contact section.\nThis schema includes `contact` as a compatibility alias, but keeps `profile`\nso existing documents/UI remain valid.",
+  "properties": {
+    "profile": {
+      "$ref": "#/$defs/ResumeContact"
+    },
+    "contact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ResumeContact"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "summary": {
+      "default": "",
+      "maxLength": 1200,
+      "title": "Summary",
+      "type": "string"
+    },
+    "experience": {
+      "items": {
+        "$ref": "#/$defs/ResumeExperience"
+      },
+      "title": "Experience",
+      "type": "array"
+    },
+    "education": {
+      "items": {
+        "$ref": "#/$defs/ResumeEducation"
+      },
+      "title": "Education",
+      "type": "array"
+    },
+    "skills": {
+      "$ref": "#/$defs/ResumeSkills"
+    },
+    "projects": {
+      "items": {
+        "$ref": "#/$defs/ResumeProject"
+      },
+      "title": "Projects",
+      "type": "array"
+    },
+    "certifications": {
+      "items": {
+        "$ref": "#/$defs/ResumeCertification"
+      },
+      "title": "Certifications",
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile"
+  ],
+  "title": "TemplateResumeJson",
+  "type": "object"
+}

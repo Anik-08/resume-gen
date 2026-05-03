@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Craftura
 
-## Getting Started
+Enhancv-style resume ATS + template editor with Next.js (frontend) and FastAPI (backend).
 
-First, run the development server:
+## Dev Setup
+
+### Frontend
 
 ```bash
+cd frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Backend
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend
+python -m venv .venv
+. .venv/Scripts/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+Copy `.env.example` to `.env` and fill in values. The same `.env` is read by both frontend and backend when running locally.
 
-To learn more about Next.js, take a look at the following resources:
+## Image-only PDFs (scanned) support
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If your resume PDF is scanned or image-based, normal PDF text extraction may return empty text (`rawText len = 0`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The backend uses this order:
+- Text-layer extraction (pdfplumber/PyMuPDF/PDFium)
+- Donut/vision extraction (Hugging Face) if enabled
+- OCR (Tesseract) only if explicitly enabled
 
-## Deploy on Vercel
+- Recommended: keep Donut enabled (`ENABLE_DONUT=true`) and set `HUGGINGFACE_DONUT_MODEL` as needed.
+- If you don't want any vision/OCR: upload a text-based PDF or a DOCX.
+- If you still need OCR as a last resort: set `ENABLE_OCR=true` and configure Tesseract (Windows) below.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Install Tesseract OCR:
+	- `winget install -e --id UB-Mannheim.TesseractOCR`
+	- (or install from the UB-Mannheim Tesseract OCR installer)
+- Ensure `tesseract.exe` is on your `PATH`, OR set `TESSERACT_CMD` in `.env`:
+	- Example: `TESSERACT_CMD=C:\\Program Files\\Tesseract-OCR\\tesseract.exe`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After installing/configuring, restart the backend and re-run the parse call.
